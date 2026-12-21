@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sciencephy-LAB | Physique et chimie</title>
+<meta name="description" content="Cours de physique et de chimie, séries d’exercices, devoirs de contrôle et de synthèse.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#f7f9fc;--carte:#fff;--texte:#14213d;--gris:#56627a;--ligne:#d8e0ee;--nuit:#0f1e3d;
+--physique:#2457d6;--chimie:#0d8a72;--series:#a86400;--devoirs:#c4314b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',sans-serif;background:var(--fond);color:var(--texte);line-height:1.55;font-size:17px}
+h1,h2,.logo{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}
+.boite{max-width:1040px;margin:auto;padding:0 20px}
+header{background:var(--nuit) linear-gradient(#ffffff0f 1px,transparent 1px) 0 0/100% 28px;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:16px}
+.logo{font-size:1.35rem;font-weight:800;margin-right:auto}
+nav a{color:#fff;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.accroche{padding-top:52px;padding-bottom:20px}
+h1{font-size:clamp(2rem,6vw,3.4rem);max-width:15em}
+.accroche p{margin-top:14px;color:#c4d0ea;max-width:34em}
+.onde{display:block;width:100%;height:80px}
+.filtres{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:32px}
+.filtres button{font:inherit;text-align:left;cursor:pointer;background:var(--carte);color:var(--texte);border:1px solid var(--ligne);border-top:6px solid var(--c);border-radius:8px;padding:16px}
+.filtres strong{display:block;font-size:1.15rem;color:var(--c)}
+.filtres button[aria-pressed=true]{background:var(--c);color:#fff}
+.filtres button[aria-pressed=true] strong{color:#fff}
+h2{margin:40px 0 14px;font-size:1.7rem}
+.outils{display:flex;flex-wrap:wrap;gap:10px}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--ligne);border-radius:6px;background:#fff;color:var(--texte)}
+input{flex:1;min-width:220px}
+ul{list-style:none;margin:16px 0 48px}
+li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--carte);border-left:5px solid var(--c);padding:14px 16px;margin-bottom:8px}
+li div{flex:1;min-width:200px}
+li small{display:block;color:var(--gris)}
+li a{background:var(--c);color:#fff;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:6px}
+.vide{padding:24px 0;color:var(--gris)}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+footer{background:var(--nuit);color:#fff;text-align:center;padding:28px 20px}
+footer a{color:#fff;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <nav class="boite" aria-label="Menu principal">
+    <span class="logo">Sciencephy-LAB</span>
+    <a href="#documents" data-type="physique">Physique</a>
+    <a href="#documents" data-type="chimie">Chimie</a>
+    <a href="#documents" data-type="series">Séries</a>
+    <a href="#documents" data-type="devoirs">Devoirs</a>
+  </nav>
+  <div class="boite accroche">
+    <h1>La physique et la chimie, du cours au devoir</h1>
+    <p>Retrouvez les cours, les séries d’exercices et les devoirs de contrôle et de synthèse, classés par niveau.</p>
+  </div>
+  <svg class="onde" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40Q75-20 150 40T300 40T450 40T600 40T750 40T900 40T1050 40T1200 40" fill="none" stroke="#5ee6a8" stroke-width="3"/>
+  </svg>
+</header>
+
+<main class="boite">
+  <div class="filtres" role="group" aria-label="Rubriques">
+    <button data-type="physique" style="--c:var(--physique)" aria-pressed="false"><strong>Cours de physique</strong>Électricité, mécanique, ondes</button>
+    <button data-type="chimie" style="--c:var(--chimie)" aria-pressed="false"><strong>Cours de chimie</strong>Solutions, réactions, organique</button>
+    <button data-type="series" style="--c:var(--series)" aria-pressed="false"><strong>Séries d’exercices</strong>Pour s’entraîner</button>
+    <button data-type="devoirs" style="--c:var(--devoirs)" aria-pressed="false"><strong>Devoirs</strong>Contrôle et synthèse</button>
+  </div>
+
+  <h2 id="documents">Tous les documents</h2>
+  <div class="outils">
+    <input id="recherche" type="search" placeholder="Rechercher un titre" aria-label="Rechercher un titre">
+    <select id="niveau" aria-label="Niveau">
+      <option value="">Tous les niveaux</option>
+      <option>1ère année</option>
+      <option>2ème année</option>
+      <option>3ème année</option>
+      <option>Baccalauréat</option>
+    </select>
+  </div>
+  <ul id="liste" aria-live="polite"></ul>
+</main>
+
+<footer>
+  Réalisé par Mounir Harrath<br>
+  Tél : <a href="tel:+21652937911">52 937 911</a>
+</footer>
+
+<script>
+let documents = [];
+const sur = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+
+const noms = {physique:"Cours de physique", chimie:"Cours de chimie", series:"Séries d’exercices", devoirs:"Devoirs"};
+const liste = document.getElementById("liste");
+const recherche = document.getElementById("recherche");
+const niveau = document.getElementById("niveau");
+let choix = "";
+
+function afficher(){
+  const q = recherche.value.trim().toLowerCase();
+  const resultats = documents.filter(d =>
+    (!choix || d.type === choix) &&
+    (!niveau.value || d.niveau === niveau.value) &&
+    d.titre.toLowerCase().includes(q));
+  liste.innerHTML = resultats.map(d => `
+    <li style="--c:var(--${d.type})">
+      <div><strong>${sur(d.titre)}</strong><small>${noms[d.type]}, ${sur(d.niveau)}</small></div>
+      ${d.fichier ? `<a href="${sur(d.fichier)}" target="_blank" rel="noopener">Ouvrir le PDF</a>` : "<small>Bientôt disponible</small>"}
+    </li>`).join("") || '<li class="vide" style="--c:var(--ligne)">Aucun document pour ce choix. Essayez un autre niveau ou une autre rubrique.</li>';
+  document.getElementById("documents").textContent = choix ? noms[choix] : "Tous les documents";
+  document.querySelectorAll("button[data-type]").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === choix));
+}
+
+document.querySelectorAll("[data-type]").forEach(el => el.addEventListener("click", () => {
+  // Un second clic sur une carte réaffiche tout
+  choix = el.tagName === "BUTTON" && choix === el.dataset.type ? "" : el.dataset.type;
+  afficher();
+}));
+recherche.addEventListener("input", afficher);
+niveau.addEventListener("change", afficher);
+afficher();
+
+// Les PDF sont lus dans le dossier "pdf" du dépôt GitHub.
+// Nom du fichier : rubrique_niveau_Titre.pdf
+// Avec un nom de domaine personnalisé, remplissez ces deux lignes :
+const COMPTE = "";
+const DEPOT  = "";
+
+const compte = COMPTE || location.hostname.split(".")[0];
+const depot = DEPOT || location.pathname.split("/").filter(p => p && !p.endsWith(".html"))[0] || compte + ".github.io";
+const niveaux = {"1":"1ère année", "2":"2ème année", "3":"3ème année", "bac":"Baccalauréat"};
+
+function lireNom(nom){
+  const m = nom.match(/^(physique|chimie|series|devoirs)_(1|2|3|bac)_(.+)\.pdf$/i);
+  return m && {type:m[1].toLowerCase(), niveau:niveaux[m[2].toLowerCase()],
+    titre:m[3].replace(/[-_]+/g, " "), fichier:"pdf/" + encodeURIComponent(nom)};
+}
+
+fetch(`https://api.github.com/repos/${compte}/${depot}/contents/pdf`)
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(fichiers => { documents = fichiers.map(f => lireNom(f.name)).filter(Boolean); afficher(); })
+  .catch(() => { liste.innerHTML = '<li class="vide" style="--c:var(--ligne)">La liste des documents n’a pas pu être chargée. Réessayez plus tard.</li>'; });
+</script>
+</body>
+</html>
