@@ -1,147 +1,1937 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sciencephy-LAB | Physique et chimie</title>
-<meta name="description" content="Cours de physique et de chimie, séries d’exercices, devoirs de contrôle et de synthèse.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--fond:#f7f9fc;--carte:#fff;--texte:#14213d;--gris:#56627a;--ligne:#d8e0ee;--nuit:#0f1e3d;
---physique:#2457d6;--chimie:#0d8a72;--series:#a86400;--devoirs:#c4314b}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Source Sans 3',sans-serif;background:var(--fond);color:var(--texte);line-height:1.55;font-size:17px}
-h1,h2,.logo{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}
-.boite{max-width:1040px;margin:auto;padding:0 20px}
-header{background:var(--nuit) linear-gradient(#ffffff0f 1px,transparent 1px) 0 0/100% 28px;color:#fff}
-nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-top:16px}
-.logo{font-size:1.35rem;font-weight:800;margin-right:auto}
-nav a{color:#fff;text-decoration:none}
-nav a:hover{text-decoration:underline}
-.accroche{padding-top:52px;padding-bottom:20px}
-h1{font-size:clamp(2rem,6vw,3.4rem);max-width:15em}
-.accroche p{margin-top:14px;color:#c4d0ea;max-width:34em}
-.onde{display:block;width:100%;height:80px}
-.filtres{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:32px}
-.filtres button{font:inherit;text-align:left;cursor:pointer;background:var(--carte);color:var(--texte);border:1px solid var(--ligne);border-top:6px solid var(--c);border-radius:8px;padding:16px}
-.filtres strong{display:block;font-size:1.15rem;color:var(--c)}
-.filtres button[aria-pressed=true]{background:var(--c);color:#fff}
-.filtres button[aria-pressed=true] strong{color:#fff}
-h2{margin:40px 0 14px;font-size:1.7rem}
-.outils{display:flex;flex-wrap:wrap;gap:10px}
-input,select{font:inherit;padding:10px 12px;border:1px solid var(--ligne);border-radius:6px;background:#fff;color:var(--texte)}
-input{flex:1;min-width:220px}
-ul{list-style:none;margin:16px 0 48px}
-li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--carte);border-left:5px solid var(--c);padding:14px 16px;margin-bottom:8px}
-li div{flex:1;min-width:200px}
-li small{display:block;color:var(--gris)}
-li a{background:var(--c);color:#fff;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:6px}
-.vide{padding:24px 0;color:var(--gris)}
-:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
-footer{background:var(--nuit);color:#fff;text-align:center;padding:28px 20px}
-footer a{color:#fff;font-weight:600}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhysiChimie — Cours, Séries & Devoirs (1ère à 4ème Année)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            phys: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+            },
+            chem: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#059669',
+              600: '#047857',
+              700: '#065f46',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+    @keyframes floatYAlt {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-3deg); }
+    }
+    @keyframes floatDrift {
+      0%, 100% { transform: translate(0px, 0px); }
+      33% { transform: translate(8px, -10px); }
+      66% { transform: translate(-6px, -4px); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-orbit-1 { transform-origin: 20px 20px; animation: spinSlow 8s linear infinite; }
+    .logo-orbit-2 { transform-origin: 20px 20px; animation: spinReverse 11s linear infinite; }
+    .float-1 { animation: floatY 5.5s ease-in-out infinite; }
+    .float-2 { animation: floatYAlt 6.5s ease-in-out infinite; }
+    .float-3 { animation: floatDrift 7.5s ease-in-out infinite; }
+    .float-4 { animation: floatY 6.8s ease-in-out 0.8s infinite; }
+    .float-5 { animation: floatYAlt 5.8s ease-in-out 1.2s infinite; }
+
+    .hero-grid {
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(16, 185, 129, 0.14), transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    .modal-enter {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
 </head>
-<body>
-<header>
-  <nav class="boite" aria-label="Menu principal">
-    <span class="logo">Sciencephy-LAB</span>
-    <a href="#documents" data-type="physique">Physique</a>
-    <a href="#documents" data-type="chimie">Chimie</a>
-    <a href="#documents" data-type="series">Séries</a>
-    <a href="#documents" data-type="devoirs">Devoirs</a>
-  </nav>
-  <div class="boite accroche">
-    <h1>La physique et la chimie, du cours au devoir</h1>
-    <p>Retrouvez les cours, les séries d’exercices et les devoirs de contrôle et de synthèse, classés par niveau.</p>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+  <!-- =========================================================
+       HEADER FIXE : Logo animé + navigation + dropdown niveaux
+       ========================================================= -->
+  <header id="main-header" class="fixed top-0 inset-x-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo animé -->
+        <a href="#accueil" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="relative w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="3" fill="#38bdf8"/>
+              <g class="logo-orbit-1">
+                <ellipse cx="20" cy="20" rx="13" ry="5.5" stroke="#38bdf8" stroke-width="1.6"/>
+                <circle cx="33" cy="20" r="1.8" fill="#38bdf8"/>
+              </g>
+              <g class="logo-orbit-2">
+                <ellipse cx="20" cy="20" rx="13" ry="5.5" transform="rotate(60 20 20)" stroke="#34d399" stroke-width="1.6"/>
+                <circle cx="20" cy="20" r="1.8" transform="translate(6.5 11.2)" fill="#34d399"/>
+              </g>
+              <ellipse cx="20" cy="20" rx="13" ry="5.5" transform="rotate(120 20 20)" stroke="#818cf8" stroke-width="1.4" stroke-opacity="0.8"/>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="text-lg font-extrabold tracking-tight text-slate-900">Physi<span class="text-blue-600">Chimie</span></span>
+            <span class="text-[11px] font-medium text-slate-500 hidden sm:block">1ère → 4ème année</span>
+          </div>
+        </a>
+
+        <!-- Navigation Desktop -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Navigation principale">
+          <a href="#accueil" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100/80 transition-colors">Accueil</a>
+
+          <!-- Dropdown Niveaux -->
+          <div class="relative" id="levels-dropdown-wrapper">
+            <button id="levels-dropdown-btn" type="button" aria-expanded="false" aria-haspopup="true"
+              class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100/80 transition-colors">
+              <span>Niveaux</span>
+              <i data-lucide="chevron-down" id="levels-chevron" class="w-4 h-4 transition-transform duration-200"></i>
+            </button>
+            <div id="levels-dropdown-menu"
+              class="hidden absolute left-0 mt-2 w-60 rounded-2xl bg-white shadow-xl border border-slate-200/80 p-2 z-50">
+              <button type="button" data-level-select="1" class="level-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-blue-50 text-left transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center">1ère</span>
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">1ère année</div>
+                  <div class="text-xs text-slate-500">Bases & découverte</div>
+                </div>
+              </button>
+              <button type="button" data-level-select="2" class="level-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-emerald-50 text-left transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center">2ème</span>
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">2ème année</div>
+                  <div class="text-xs text-slate-500">Sciences & consolidation</div>
+                </div>
+              </button>
+              <button type="button" data-level-select="3" class="level-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-indigo-50 text-left transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center">3ème</span>
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">3ème année</div>
+                  <div class="text-xs text-slate-500">Approfondissement</div>
+                </div>
+              </button>
+              <button type="button" data-level-select="4" class="level-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-amber-50 text-left transition-colors">
+                <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-bold text-xs flex items-center justify-center">4ème</span>
+                <div>
+                  <div class="text-sm font-semibold text-slate-900">4ème année (Bac)</div>
+                  <div class="text-xs text-slate-500">Préparation finale</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <a href="#cours" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100/80 transition-colors">Cours</a>
+          <a href="#ressources" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-blue-600 rounded-lg hover:bg-slate-100/80 transition-colors">Séries & Devoirs</a>
+          <button type="button" id="header-upload-pdf-btn" class="ml-1 inline-flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition-colors">
+            <i data-lucide="file-up" class="w-4 h-4"></i>
+            <span>Ajouter un PDF</span>
+          </button>
+          <a href="#contact" class="ml-1.5 px-4 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm transition-colors">Contact</a>
+        </nav>
+
+        <!-- Bouton Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors">
+          <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 space-y-1 shadow-lg">
+      <a href="#accueil" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100">Accueil</a>
+      <div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Niveaux</div>
+      <div class="grid grid-cols-2 gap-2 px-1 pb-2">
+        <button type="button" data-level-select="1" class="level-nav-item px-3 py-2 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold text-center">1ère année</button>
+        <button type="button" data-level-select="2" class="level-nav-item px-3 py-2 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold text-center">2ème année</button>
+        <button type="button" data-level-select="3" class="level-nav-item px-3 py-2 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold text-center">3ème année</button>
+        <button type="button" data-level-select="4" class="level-nav-item px-3 py-2 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold text-center">4ème année</button>
+      </div>
+      <a href="#cours" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100">Cours populaires</a>
+      <a href="#ressources" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-slate-100">Séries & Devoirs</a>
+      <button type="button" id="mobile-upload-pdf-btn" class="w-full flex items-center justify-center gap-2 mt-1 px-3 py-2.5 rounded-xl text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200">
+        <i data-lucide="file-up" class="w-4 h-4"></i>
+        <span>Ajouter un PDF</span>
+      </button>
+      <a href="#contact" class="mobile-nav-link block mt-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-white bg-blue-600 text-center">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO : Titre accrocheur + CTA + icônes animées flottantes
+         ========================================================= -->
+    <section id="accueil" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-slate-900 text-white overflow-hidden hero-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Texte principal -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-sky-300 text-xs font-semibold tracking-wide mb-6">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Plateforme Physique & Chimie · Secondaire</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+              Comprenez les sciences,<br>
+              <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">réussissez vos examens.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+              Retrouvez des cours structurés, des séries d'exercices corrigés et des devoirs types pour progresser sereinement de la 1ère à la 4ème année secondaire.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <a href="#cours" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-lg shadow-blue-600/25 transition-all hover:-translate-y-0.5">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+                <span>Explorer les cours</span>
+              </a>
+              <a href="#niveaux" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold backdrop-blur-sm transition-all">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                <span>Choisir mon niveau</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Scène d'icônes scientifiques animées flottantes -->
+          <div class="lg:col-span-5 relative h-72 sm:h-80 lg:h-96 flex items-center justify-center">
+            <!-- Halo central -->
+            <div class="absolute w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-gradient-to-tr from-blue-500/25 to-emerald-500/25 blur-2xl"></div>
+
+            <!-- Badge central Atome -->
+            <div class="relative z-10 w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-slate-800/80 border border-white/15 backdrop-blur-md shadow-2xl flex flex-col items-center justify-center float-1">
+              <svg width="78" height="78" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle cx="40" cy="40" r="6" fill="#38bdf8"/>
+                <ellipse cx="40" cy="40" rx="30" ry="12" stroke="#38bdf8" stroke-width="2.2"/>
+                <ellipse cx="40" cy="40" rx="30" ry="12" transform="rotate(60 40 40)" stroke="#34d399" stroke-width="2.2"/>
+                <ellipse cx="40" cy="40" rx="30" ry="12" transform="rotate(120 40 40)" stroke="#a5b4fc" stroke-width="2.2"/>
+                <circle cx="70" cy="40" r="3.5" fill="#38bdf8"/>
+                <circle cx="25" cy="14" r="3.5" fill="#34d399"/>
+                <circle cx="25" cy="66" r="3.5" fill="#a5b4fc"/>
+              </svg>
+              <span class="mt-2 text-xs font-semibold text-slate-300 tracking-wide">Physique & Chimie</span>
+            </div>
+
+            <!-- Icône flottante Fiole Chimie -->
+            <div class="absolute top-2 left-4 sm:left-6 bg-slate-800/90 border border-emerald-400/30 rounded-2xl p-3 shadow-xl backdrop-blur-md flex items-center gap-2.5 float-2">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+                <i data-lucide="flask-conical" class="w-5 h-5"></i>
+              </div>
+              <div class="text-left pr-1">
+                <div class="text-xs font-bold text-white">pH & Solutions</div>
+                <div class="text-[10px] text-emerald-300 font-mono">pH = -log[H₃O⁺]</div>
+              </div>
+            </div>
+
+            <!-- Icône flottante Formule Électricité -->
+            <div class="absolute bottom-6 left-2 sm:left-4 bg-slate-800/90 border border-sky-400/30 rounded-2xl p-3 shadow-xl backdrop-blur-md flex items-center gap-2.5 float-3">
+              <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center">
+                <i data-lucide="zap" class="w-5 h-5"></i>
+              </div>
+              <div class="text-left pr-1">
+                <div class="text-xs font-bold text-white">Électricité</div>
+                <div class="text-[10px] text-sky-300 font-mono">U = R · I</div>
+              </div>
+            </div>
+
+            <!-- Icône flottante Onde / Mécanique -->
+            <div class="absolute top-12 right-2 sm:right-4 bg-slate-800/90 border border-indigo-400/30 rounded-2xl p-3 shadow-xl backdrop-blur-md flex items-center gap-2.5 float-4">
+              <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center">
+                <i data-lucide="activity" class="w-5 h-5"></i>
+              </div>
+              <div class="text-left pr-1">
+                <div class="text-xs font-bold text-white">Mécanique</div>
+                <div class="text-[10px] text-indigo-300 font-mono">∑F = m · a</div>
+              </div>
+            </div>
+
+            <!-- Icône flottante Atome / Énergie -->
+            <div class="absolute bottom-2 right-6 sm:right-10 bg-slate-800/90 border border-amber-400/30 rounded-2xl px-3.5 py-2.5 shadow-xl backdrop-blur-md flex items-center gap-2 float-5">
+              <i data-lucide="flame" class="w-4 h-4 text-amber-300"></i>
+              <span class="text-xs font-mono font-bold text-amber-200">E = m · c²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STATS : 4 statistiques clés (cours, séries, devoirs, niveaux)
+         ========================================================= -->
+    <section aria-label="Statistiques clés" class="relative z-20 -mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200/80 flex items-center gap-4 hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <i data-lucide="book-open-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 stat-counter" data-target="48" data-suffix="+">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500">Cours détaillés</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200/80 flex items-center gap-4 hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 stat-counter" data-target="120" data-suffix="+">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500">Séries corrigées</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200/80 flex items-center gap-4 hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 stat-counter" data-target="64" data-suffix="+">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500">Devoirs & sujets</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-200/80 flex items-center gap-4 hover:shadow-lg transition-shadow">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 stat-counter" data-target="4" data-suffix="">0</div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500">Niveaux couverts</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         NIVEAUX : 4 cartes cliquables (1ère → 4ème année)
+         ========================================================= -->
+    <section id="niveaux" class="py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Parcours secondaire</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Choisissez votre niveau</h2>
+        <p class="mt-3 text-slate-600">Cliquez sur une carte pour consulter le programme clé et filtrer les ressources correspondantes.</p>
+      </div>
+
+      <div id="levels-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Généré dynamiquement via JS pour garder la sélection synchronisée -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COURS POPULAIRES : 4 cours avec tags Physique/Chimie
+         ========================================================= -->
+    <section id="cours" class="py-20 lg:py-24 bg-white border-y border-slate-200/80 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Sélection recommandée</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Cours populaires</h2>
+            <p id="courses-subtitle" class="mt-2 text-slate-600">Filtrez par matière pour accéder rapidement aux chapitres essentiels.</p>
+          </div>
+
+          <!-- Filtres interactifs -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-filter-subject="all" class="subject-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors bg-slate-900 text-white shadow-sm">
+              Tous
+            </button>
+            <button type="button" data-filter-subject="Physique" class="subject-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+              Physique
+            </button>
+            <button type="button" data-filter-subject="Chimie" class="subject-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700">
+              Chimie
+            </button>
+            <button type="button" id="reset-level-filter" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors">
+              <span id="reset-level-label">Niveau</span>
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="courses-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Généré dynamiquement via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SÉRIES & DEVOIRS : 3 types de ressources
+         ========================================================= -->
+    <section id="ressources" class="py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-indigo-600">Entraînement & Évaluation</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Séries & Devoirs</h2>
+        <p class="mt-3 text-slate-600">Trois formats complémentaires pour maîtriser chaque notion avant le jour de l'épreuve.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Ressource 1 -->
+        <article class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+            <i data-lucide="list-checks" class="w-6 h-6"></i>
+          </div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="text-xl font-bold text-slate-900">Séries d'exercices</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">120+ fiches</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
+            Exercices classés par difficulté croissante (application directe, raisonnement et synthèse) avec corrections détaillées étape par étape.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-600 mb-6">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i><span>Corrigés rédigés et clairs</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i><span>Rappels de formules intégrés</span></li>
+          </ul>
+          <button type="button" data-resource="series" class="open-resource-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold transition-colors">
+            <span>Voir un aperçu</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </article>
+
+        <!-- Ressource 2 -->
+        <article class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+            <i data-lucide="file-text" class="w-6 h-6"></i>
+          </div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="text-xl font-bold text-slate-900">Devoirs de contrôle</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">36+ sujets</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
+            Évaluations courtes (1h) pour tester vos automatismes sur un ou deux chapitres clés juste avant les contrôles trimestriels.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-600 mb-6">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i><span>Format identique aux épreuves</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i><span>Barème indicatif inclus</span></li>
+          </ul>
+          <button type="button" data-resource="controle" class="open-resource-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold transition-colors">
+            <span>Voir un aperçu</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </article>
+
+        <!-- Ressource 3 -->
+        <article class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all hover:-translate-y-1 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="text-xl font-bold text-slate-900">Devoirs de synthèse</h3>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">28+ sujets</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
+            Sujets complets (2h à 3h) couvrant l'ensemble du trimestre ou de l'année, idéaux pour la préparation intensive aux examens finaux.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-600 mb-6">
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i><span>Problèmes de synthèse complets</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i><span>Correction commentée pas à pas</span></li>
+          </ul>
+          <button type="button" data-resource="synthese" class="open-resource-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold transition-colors">
+            <span>Voir un aperçu</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </article>
+      </div>
+
+      <!-- Bibliothèque PDF locale : ajout par glisser-déposer + consultation -->
+      <div id="pdf-library" class="mt-14 bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden scroll-mt-24">
+        <div class="p-6 sm:p-8 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-slate-50 to-emerald-50/40">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+              <i data-lucide="folder-up" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-slate-900">Mes documents PDF</h3>
+              <p class="text-sm text-slate-600 mt-0.5">Ajoutez vos propres cours, séries ou devoirs en PDF pour les consulter et les organiser directement ici.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span id="pdf-count-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700">
+              0 PDF
+            </span>
+            <button type="button" id="open-pdf-upload-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Ajouter un PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Filtres PDF -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div class="flex flex-wrap items-center gap-2" id="pdf-category-filters">
+              <button type="button" data-pdf-filter="all" class="pdf-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-colors">Tous</button>
+              <button type="button" data-pdf-filter="Cours" class="pdf-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Cours</button>
+              <button type="button" data-pdf-filter="Série d'exercices" class="pdf-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Séries</button>
+              <button type="button" data-pdf-filter="Devoir de contrôle" class="pdf-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Contrôles</button>
+              <button type="button" data-pdf-filter="Devoir de synthèse" class="pdf-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">Synthèses</button>
+            </div>
+            <p class="text-xs text-slate-500 inline-flex items-center gap-1.5">
+              <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-slate-400"></i>
+              <span>Stockés localement dans votre navigateur</span>
+            </p>
+          </div>
+
+          <!-- Liste des PDF ajoutés -->
+          <div id="pdf-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+          <!-- État vide -->
+          <div id="pdf-empty-state" class="border-2 border-dashed border-slate-200 rounded-2xl p-8 sm:p-10 text-center bg-slate-50/60">
+            <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 text-slate-400 flex items-center justify-center mx-auto mb-3 shadow-sm">
+              <i data-lucide="file-plus-2" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-semibold text-slate-800">Aucun PDF ajouté pour le moment</p>
+            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Importez un fichier PDF (cours, série d'exercices ou devoir) pour y accéder rapidement depuis cette section.</p>
+            <button type="button" id="empty-upload-pdf-btn" class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-300 hover:border-emerald-500 hover:text-emerald-700 text-slate-700 text-xs font-semibold transition-colors">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Choisir un fichier PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FORMULAIRE DE CONTACT : Validation JS + confirmation
+         ========================================================= -->
+    <section id="contact" class="py-20 lg:py-24 bg-slate-900 text-white scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+          <!-- Info -->
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Nous écrire</span>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight">Une question sur un exercice ?</h2>
+            <p class="mt-4 text-slate-300 leading-relaxed">
+              Envoyez-nous un message pour demander un corrigé détaillé, proposer un sujet de devoir ou signaler une amélioration.
+            </p>
+            <div class="mt-8 space-y-4">
+              <div class="flex items-center gap-3.5 text-slate-300">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5 text-sky-400"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400">Email</div>
+                  <a href="mailto:mounirharrath@yahoo.fr" class="text-sm font-medium text-white hover:text-sky-300 transition-colors">mounirharrath@yahoo.fr</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-3.5 text-slate-300">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5 text-sky-400"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400">Téléphone</div>
+                  <a href="tel:52937911" class="text-sm font-medium text-white hover:text-sky-300 transition-colors">52937911</a>
+                </div>
+              </div>
+              <div class="flex items-center gap-3.5 text-slate-300">
+                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5 text-emerald-400"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-400">Délai de réponse moyen</div>
+                  <div class="text-sm font-medium text-white">Sous 24 heures</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulaire -->
+          <div class="lg:col-span-7">
+            <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+              <!-- Message de confirmation -->
+              <div id="contact-success" class="hidden text-center py-8">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                  <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-slate-900">Message envoyé !</h3>
+                <p id="contact-success-text" class="mt-2 text-slate-600 max-w-md mx-auto">
+                  Merci pour votre message. Nous vous répondrons dans les plus brefs délais.
+                </p>
+                <button type="button" id="contact-reset-btn" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold transition-colors">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Envoyer un autre message</span>
+                </button>
+              </div>
+
+              <form id="contact-form" novalidate class="space-y-5">
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="contact-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nom complet *</label>
+                    <input type="text" id="contact-name" name="name" placeholder="Ex. Amine Ben Ali"
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <p id="err-name" class="hidden mt-1.5 text-xs font-medium text-red-600"></p>
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Adresse email *</label>
+                    <input type="email" id="contact-email" name="email" placeholder="exemple@email.com"
+                      class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <p id="err-email" class="hidden mt-1.5 text-xs font-medium text-red-600"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-level" class="block text-sm font-semibold text-slate-700 mb-1.5">Votre niveau *</label>
+                  <select id="contact-level" name="level"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    <option value="">Sélectionnez un niveau...</option>
+                    <option value="1ère année">1ère année secondaire</option>
+                    <option value="2ème année">2ème année secondaire</option>
+                    <option value="3ème année">3ème année secondaire</option>
+                    <option value="4ème année (Bac)">4ème année (Bac)</option>
+                    <option value="Enseignant / Parent">Enseignant / Parent</option>
+                  </select>
+                  <p id="err-level" class="hidden mt-1.5 text-xs font-medium text-red-600"></p>
+                </div>
+
+                <div>
+                  <label for="contact-message" class="block text-sm font-semibold text-slate-700 mb-1.5">Message *</label>
+                  <textarea id="contact-message" name="message" rows="4" placeholder="Décrivez votre question ou le chapitre concerné..."
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition resize-none"></textarea>
+                  <p id="err-message" class="hidden mt-1.5 text-xs font-medium text-red-600"></p>
+                </div>
+
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-sm transition-colors">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Envoyer le message</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER : Liens + réseaux sociaux
+       ========================================================= -->
+  <footer class="bg-slate-950 text-slate-400 py-14 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
+        <!-- Brand -->
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a href="#accueil" class="inline-flex items-center gap-2.5 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center">
+              <i data-lucide="atom" class="w-5 h-5 text-sky-400"></i>
+            </div>
+            <span class="text-lg font-extrabold text-white">Physi<span class="text-sky-400">Chimie</span></span>
+          </a>
+          <p class="text-sm leading-relaxed">
+            Ressources claires et structurées en Physique & Chimie pour accompagner les lycéens de la 1ère à la 4ème année.
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#accueil" class="hover:text-white transition-colors">Accueil</a></li>
+            <li><a href="#niveaux" class="hover:text-white transition-colors">Niveaux</a></li>
+            <li><a href="#cours" class="hover:text-white transition-colors">Cours populaires</a></li>
+            <li><a href="#ressources" class="hover:text-white transition-colors">Séries & Devoirs</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Niveaux -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Niveaux</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button type="button" data-level-select="1" class="level-nav-item hover:text-white transition-colors">1ère année</button></li>
+            <li><button type="button" data-level-select="2" class="level-nav-item hover:text-white transition-colors">2ème année</button></li>
+            <li><button type="button" data-level-select="3" class="level-nav-item hover:text-white transition-colors">3ème année</button></li>
+            <li><button type="button" data-level-select="4" class="level-nav-item hover:text-white transition-colors">4ème année (Bac)</button></li>
+          </ul>
+        </div>
+
+        <!-- Réseaux sociaux -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Réseaux sociaux</h4>
+          <div class="flex items-center gap-3">
+            <button type="button" data-social="YouTube" aria-label="YouTube" class="social-btn w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-red-500 hover:text-red-400 flex items-center justify-center transition-colors">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </button>
+            <button type="button" data-social="Facebook" aria-label="Facebook" class="social-btn w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500 hover:text-blue-400 flex items-center justify-center transition-colors">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </button>
+            <button type="button" data-social="Instagram" aria-label="Instagram" class="social-btn w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-pink-500 hover:text-pink-400 flex items-center justify-center transition-colors">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </button>
+            <button type="button" data-social="Telegram" aria-label="Telegram" class="social-btn w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400 hover:text-sky-400 flex items-center justify-center transition-colors">
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p class="mt-4 text-xs text-slate-500">Suivez les nouveaux cours et séries publiés chaque semaine.</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p class="font-semibold text-slate-200">© 2026 Sciencephy-LAB - Mounir Harrath. Tous droits réservés.</p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="mailto:mounirharrath@yahoo.fr" class="hover:text-white transition-colors">mounirharrath@yahoo.fr</a>
+          <span class="text-slate-700">·</span>
+          <a href="tel:52937911" class="hover:text-white transition-colors">Tél : 52937911</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODALE INTERACTIVE (Cours / Ressources)
+       ========================================================= -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 modal-enter">
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-slate-100">
+        <div>
+          <span id="modal-badge" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2"></span>
+          <h3 id="modal-title" class="text-xl font-extrabold text-slate-900"></h3>
+        </div>
+        <button type="button" id="modal-close-btn" aria-label="Fermer" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 space-y-4 text-sm text-slate-600 leading-relaxed"></div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 rounded-b-3xl flex items-center justify-end gap-3">
+        <button type="button" id="modal-secondary-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-200/70 transition-colors">Fermer</button>
+        <button type="button" id="modal-action-btn" class="hidden px-4 py-2 rounded-xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors"></button>
+      </div>
+    </div>
   </div>
-  <svg class="onde" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 40Q75-20 150 40T300 40T450 40T600 40T750 40T900 40T1050 40T1200 40" fill="none" stroke="#5ee6a8" stroke-width="3"/>
-  </svg>
-</header>
 
-<main class="boite">
-  <div class="filtres" role="group" aria-label="Rubriques">
-    <button data-type="physique" style="--c:var(--physique)" aria-pressed="false"><strong>Cours de physique</strong>Électricité, mécanique, ondes</button>
-    <button data-type="chimie" style="--c:var(--chimie)" aria-pressed="false"><strong>Cours de chimie</strong>Solutions, réactions, organique</button>
-    <button data-type="series" style="--c:var(--series)" aria-pressed="false"><strong>Séries d’exercices</strong>Pour s’entraîner</button>
-    <button data-type="devoirs" style="--c:var(--devoirs)" aria-pressed="false"><strong>Devoirs</strong>Contrôle et synthèse</button>
+  <!-- =========================================================
+       MODALE D'AJOUT DE PDF
+       ========================================================= -->
+  <div id="pdf-upload-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="pdf-upload-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 modal-enter">
+      <div class="flex items-start justify-between gap-4 p-6 border-b border-slate-100">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2 bg-emerald-100 text-emerald-700">Bibliothèque PDF</span>
+          <h3 id="pdf-upload-title" class="text-xl font-extrabold text-slate-900">Ajouter un document PDF</h3>
+        </div>
+        <button type="button" id="pdf-upload-close-btn" aria-label="Fermer" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="pdf-upload-form" novalidate class="p-6 space-y-4">
+        <!-- Zone drag & drop -->
+        <div id="pdf-dropzone" tabindex="0" role="button" aria-label="Déposer ou sélectionner un fichier PDF"
+          class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-6 text-center bg-slate-50 hover:bg-emerald-50/40 transition-colors cursor-pointer">
+          <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" class="hidden">
+          <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 text-emerald-600 flex items-center justify-center mx-auto mb-2.5 shadow-sm">
+            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+          </div>
+          <p id="pdf-dropzone-text" class="text-sm font-semibold text-slate-800">Glissez votre PDF ici ou cliquez pour parcourir</p>
+          <p id="pdf-dropzone-sub" class="text-xs text-slate-500 mt-1">Format accepté : .pdf (max 25 Mo)</p>
+        </div>
+        <p id="err-pdf-file" class="hidden text-xs font-medium text-red-600 -mt-2"></p>
+
+        <div>
+          <label for="pdf-title-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Titre du document *</label>
+          <input type="text" id="pdf-title-input" placeholder="Ex. Série n°5 — Dipôle RLC"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+          <p id="err-pdf-title" class="hidden mt-1 text-xs font-medium text-red-600"></p>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label for="pdf-category-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Catégorie</label>
+            <select id="pdf-category-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Cours">Cours</option>
+              <option value="Série d'exercices" selected>Série d'exercices</option>
+              <option value="Devoir de contrôle">Devoir de contrôle</option>
+              <option value="Devoir de synthèse">Devoir de synthèse</option>
+            </select>
+          </div>
+          <div>
+            <label for="pdf-subject-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Matière</label>
+            <select id="pdf-subject-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="Physique">Physique</option>
+              <option value="Chimie">Chimie</option>
+              <option value="Physique & Chimie">Physique & Chimie</option>
+            </select>
+          </div>
+          <div>
+            <label for="pdf-level-input" class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Niveau</label>
+            <select id="pdf-level-input" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="1">1ère année</option>
+              <option value="2">2ème année</option>
+              <option value="3">3ème année</option>
+              <option value="4" selected>4ème année</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-100">
+          <button type="button" id="pdf-upload-cancel-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">Annuler</button>
+          <button type="submit" id="pdf-upload-submit-btn" class="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition-colors">
+            <i data-lucide="file-up" class="w-4 h-4"></i>
+            <span>Enregistrer le PDF</span>
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
-  <h2 id="documents">Tous les documents</h2>
-  <div class="outils">
-    <input id="recherche" type="search" placeholder="Rechercher un titre" aria-label="Rechercher un titre">
-    <select id="niveau" aria-label="Niveau">
-      <option value="">Tous les niveaux</option>
-      <option>1ère année</option>
-      <option>2ème année</option>
-      <option>3ème année</option>
-      <option>Baccalauréat</option>
-    </select>
+  <!-- =========================================================
+       MODALE LECTEUR / APERÇU PDF
+       ========================================================= -->
+  <div id="pdf-viewer-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="pdf-viewer-title">
+    <div class="bg-white rounded-3xl max-w-5xl w-full h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden modal-enter">
+      <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-200 bg-slate-50">
+        <div class="min-w-0">
+          <h3 id="pdf-viewer-title" class="text-base font-bold text-slate-900 truncate"></h3>
+          <p id="pdf-viewer-meta" class="text-xs text-slate-500 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="pdf-viewer-download" href="#" download class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Télécharger</span>
+          </a>
+          <button type="button" id="pdf-viewer-close-btn" aria-label="Fermer le lecteur" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 bg-slate-200 relative">
+        <iframe id="pdf-viewer-frame" title="Aperçu du document PDF" class="w-full h-full border-0 bg-white"></iframe>
+      </div>
+    </div>
   </div>
-  <ul id="liste" aria-live="polite"></ul>
-</main>
 
-<footer>
-  Réalisé par Mounir Harrath<br>
-  Tél : <a href="tel:+21652937911">52 937 911</a>
-</footer>
+  <!-- Toast notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl border border-slate-700">
+    <i data-lucide="info" class="w-4 h-4 text-sky-400 shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
 
-<script>
-let documents = [];
-const sur = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  <script>
+    (function () {
+      'use strict';
 
-const noms = {physique:"Cours de physique", chimie:"Cours de chimie", series:"Séries d’exercices", devoirs:"Devoirs"};
-const liste = document.getElementById("liste");
-const recherche = document.getElementById("recherche");
-const niveau = document.getElementById("niveau");
-let choix = "";
+      /* ---------------------------------------------------------
+         Données de l'application
+         --------------------------------------------------------- */
+      const LEVELS = [
+        {
+          id: 1,
+          short: '1ère',
+          title: '1ère année',
+          tagline: 'Découverte & fondamentaux',
+          chapters: 10,
+          topics: ['Grandeurs & mesures', 'Mélanges & corps purs', 'Circuits électriques simples'],
+          accentBg: 'bg-blue-50',
+          accentText: 'text-blue-700',
+          accentBorder: 'border-blue-500',
+          ringClass: 'ring-blue-500/20',
+          badgeBg: 'bg-blue-100 text-blue-700'
+        },
+        {
+          id: 2,
+          short: '2ème',
+          title: '2ème année',
+          tagline: 'Consolidation scientifique',
+          chapters: 12,
+          topics: ['Forces & équilibre', 'Atomes & molécules', 'Optique géométrique'],
+          accentBg: 'bg-emerald-50',
+          accentText: 'text-emerald-700',
+          accentBorder: 'border-emerald-500',
+          ringClass: 'ring-emerald-500/20',
+          badgeBg: 'bg-emerald-100 text-emerald-700'
+        },
+        {
+          id: 3,
+          short: '3ème',
+          title: '3ème année',
+          tagline: 'Approfondissement théorique',
+          chapters: 13,
+          topics: ['Champs & magnétisme', 'Réactions acide-base', 'Travail & énergie'],
+          accentBg: 'bg-indigo-50',
+          accentText: 'text-indigo-700',
+          accentBorder: 'border-indigo-500',
+          ringClass: 'ring-indigo-500/20',
+          badgeBg: 'bg-indigo-100 text-indigo-700'
+        },
+        {
+          id: 4,
+          short: '4ème',
+          title: '4ème année (Bac)',
+          tagline: 'Maîtrise & préparation Bac',
+          chapters: 13,
+          topics: ['Dipôles RC, RL & RLC', 'Cinétique chimique', 'Ondes & nucléaire'],
+          accentBg: 'bg-amber-50',
+          accentText: 'text-amber-700',
+          accentBorder: 'border-amber-500',
+          ringClass: 'ring-amber-500/20',
+          badgeBg: 'bg-amber-100 text-amber-700'
+        }
+      ];
 
-function afficher(){
-  const q = recherche.value.trim().toLowerCase();
-  const resultats = documents.filter(d =>
-    (!choix || d.type === choix) &&
-    (!niveau.value || d.niveau === niveau.value) &&
-    d.titre.toLowerCase().includes(q));
-  liste.innerHTML = resultats.map(d => `
-    <li style="--c:var(--${d.type})">
-      <div><strong>${sur(d.titre)}</strong><small>${noms[d.type]}, ${sur(d.niveau)}</small></div>
-      ${d.fichier ? `<a href="${sur(d.fichier)}" target="_blank" rel="noopener">Ouvrir le PDF</a>` : "<small>Bientôt disponible</small>"}
-    </li>`).join("") || '<li class="vide" style="--c:var(--ligne)">Aucun document pour ce choix. Essayez un autre niveau ou une autre rubrique.</li>';
-  document.getElementById("documents").textContent = choix ? noms[choix] : "Tous les documents";
-  document.querySelectorAll("button[data-type]").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === choix));
-}
+      const COURSES = [
+        {
+          id: 'mecanique-newton',
+          title: 'Forces & Lois de Newton',
+          subject: 'Physique',
+          level: 4,
+          duration: '45 min',
+          icon: 'compass',
+          summary: 'Maîtrisez le principe d’inertie, la relation fondamentale de la dynamique et l’étude des mouvements rectilignes ou paraboliques.',
+          formulas: ['∑F = m · a', 'P = m · g', 'Ec = ½ m · v²'],
+          objectives: [
+            'Identifier et représenter toutes les forces appliquées à un solide',
+            'Appliquer le théorème du centre d’inertie dans un repère adapté',
+            'Déterminer les équations horaires du mouvement'
+          ]
+        },
+        {
+          id: 'acide-base-ph',
+          title: 'Acides, Bases & Calcul de pH',
+          subject: 'Chimie',
+          level: 3,
+          duration: '40 min',
+          icon: 'flask-conical',
+          summary: 'Comprenez les couples acide/base, la constante d’acidité Ka et la méthode de dosage pH-métrique d’une solution aqueuse.',
+          formulas: ['pH = -log[H₃O⁺]', 'Ke = [H₃O⁺] · [OH⁻] = 10⁻¹⁴', 'pH = pKa + log([Base]/[Acide])'],
+          objectives: [
+            'Distinguer acides forts, acides faibles et bases correspondantes',
+            'Repérer le point d’équivalence sur une courbe de titrage',
+            'Calculer une concentration inconnue avec précision'
+          ]
+        },
+        {
+          id: 'dipoles-rc-rlc',
+          title: 'Dipôles RC, RL & Oscillations RLC',
+          subject: 'Physique',
+          level: 4,
+          duration: '55 min',
+          icon: 'zap',
+          summary: 'Analysez la charge d’un condensateur, l’établissement du courant dans une bobine et les oscillations électriques libres ou forcées.',
+          formulas: ['q = C · uc', 'τ = R · C', 'T₀ = 2π √(L · C)'],
+          objectives: [
+            'Établir l’équation différentielle vérifiée par uc(t) ou i(t)',
+            'Lire graphiquement la constante de temps τ et la pseudo-période',
+            'Expliquer les échanges d’énergie entre le condensateur et la bobine'
+          ]
+        },
+        {
+          id: 'cinetique-chimique',
+          title: 'Cinétique & Vitesse de Réaction',
+          subject: 'Chimie',
+          level: 4,
+          duration: '35 min',
+          icon: 'timer',
+          summary: 'Étudiez l’avancement temporel d’une transformation chimique, les facteurs cinétiques et la détermination du temps de demi-réaction.',
+          formulas: ['v = dx / dt', 'v(t) = (1/V) · (dx/dt)', 'x(t½) = xf / 2'],
+          objectives: [
+            'Exploiter un tableau d’avancement pour suivre l’évolution d’un système',
+            'Identifier l’influence de la température, des concentrations et d’un catalyseur',
+            'Mesurer graphiquement t½ et la vitesse volumique à un instant donné'
+          ]
+        }
+      ];
 
-document.querySelectorAll("[data-type]").forEach(el => el.addEventListener("click", () => {
-  // Un second clic sur une carte réaffiche tout
-  choix = el.tagName === "BUTTON" && choix === el.dataset.type ? "" : el.dataset.type;
-  afficher();
-}));
-recherche.addEventListener("input", afficher);
-niveau.addEventListener("change", afficher);
-afficher();
+      const RESOURCES = {
+        series: {
+          badge: 'Séries d’exercices',
+          badgeClass: 'bg-blue-100 text-blue-700',
+          title: 'Aperçu des séries corrigées',
+          description: 'Chaque série combine des exercices d’application directe et des problèmes progressifs accompagnés de leur correction rédigée.',
+          items: [
+            { name: 'Série n°1 — Forces et équilibre d’un solide', meta: '2ème année · Physique · 6 exercices' },
+            { name: 'Série n°2 — Solutions aqueuses & dilution', meta: '1ère année · Chimie · 5 exercices' },
+            { name: 'Série n°3 — Dipôle RC & étude énergétique', meta: '4ème année · Physique · 4 problèmes' },
+            { name: 'Série n°4 — Cinétique et facteurs cinétiques', meta: '4ème année · Chimie · 5 exercices' }
+          ]
+        },
+        controle: {
+          badge: 'Devoirs de contrôle',
+          badgeClass: 'bg-emerald-100 text-emerald-700',
+          title: 'Aperçu des devoirs de contrôle (1h)',
+          description: 'Sujets calibrés pour réviser efficacement avant les évaluations trimestrielles en classe.',
+          items: [
+            { name: 'DC n°1 — Trimestre 1 (Atomes & Circuits)', meta: '1ère année · Durée 1h · Corrigé inclus' },
+            { name: 'DC n°2 — Trimestre 2 (Mécanique & Optique)', meta: '2ème année · Durée 1h · Corrigé inclus' },
+            { name: 'DC n°1 — Trimestre 1 (Acide-Base & Champ E)', meta: '3ème année · Durée 1h · Corrigé inclus' },
+            { name: 'DC n°2 — Trimestre 2 (RL & Cinétique)', meta: '4ème année · Durée 1h · Corrigé inclus' }
+          ]
+        },
+        synthese: {
+          badge: 'Devoirs de synthèse',
+          badgeClass: 'bg-indigo-100 text-indigo-700',
+          title: 'Aperçu des devoirs de synthèse & Bac',
+          description: 'Sujets complets de 2h à 3h avec barème indicatif pour s’entraîner dans les conditions réelles d’examen.',
+          items: [
+            { name: 'DS n°1 — Trimestre 1 (Physique & Chimie)', meta: '3ème année · Durée 2h · Barème /20' },
+            { name: 'DS n°2 — Trimestre 2 (Oscillations & pH)', meta: '4ème année · Durée 3h · Barème /20' },
+            { name: 'Sujet Blanc — Préparation Baccalauréat', meta: '4ème année · Durée 3h · Correction détaillée' }
+          ]
+        }
+      };
 
-// Les PDF sont lus dans le dossier "pdf" du dépôt GitHub.
-// Nom du fichier : rubrique_niveau_Titre.pdf
-// Avec un nom de domaine personnalisé, remplissez ces deux lignes :
-const COMPTE = "";
-const DEPOT  = "";
+      /* ---------------------------------------------------------
+         État applicatif
+         --------------------------------------------------------- */
+      const state = {
+        selectedLevel: null,     // null ou 1..4
+        selectedSubject: 'all',  // 'all' | 'Physique' | 'Chimie'
+        completedCourses: new Set()
+      };
 
-const compte = COMPTE || location.hostname.split(".")[0];
-const depot = DEPOT || location.pathname.split("/").filter(p => p && !p.endsWith(".html"))[0] || compte + ".github.io";
-const niveaux = {"1":"1ère année", "2":"2ème année", "3":"3ème année", "bac":"Baccalauréat"};
+      /* Chargement sécurisé depuis localStorage */
+      try {
+        const saved = localStorage.getItem('physichimie_completed');
+        if (saved) {
+          JSON.parse(saved).forEach(function (id) { state.completedCourses.add(id); });
+        }
+      } catch (e) { /* stockage indisponible */ }
 
-function lireNom(nom){
-  const m = nom.match(/^(physique|chimie|series|devoirs)_(1|2|3|bac)_(.+)\.pdf$/i);
-  return m && {type:m[1].toLowerCase(), niveau:niveaux[m[2].toLowerCase()],
-    titre:m[3].replace(/[-_]+/g, " "), fichier:"pdf/" + encodeURIComponent(nom)};
-}
+      function saveCompleted() {
+        try {
+          localStorage.setItem('physichimie_completed', JSON.stringify(Array.from(state.completedCourses)));
+        } catch (e) { /* stockage indisponible */ }
+      }
 
-fetch(`https://api.github.com/repos/${compte}/${depot}/contents/pdf`)
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(fichiers => { documents = fichiers.map(f => lireNom(f.name)).filter(Boolean); afficher(); })
-  .catch(() => { liste.innerHTML = '<li class="vide" style="--c:var(--ligne)">La liste des documents n’a pas pu être chargée. Réessayez plus tard.</li>'; });
-</script>
+      /* ---------------------------------------------------------
+         Utilitaires UI (Toast & Modale)
+         --------------------------------------------------------- */
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-message');
+        msgEl.textContent = message;
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 3200);
+      }
+
+      const modal = document.getElementById('info-modal');
+      const modalBadge = document.getElementById('modal-badge');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modalActionBtn = document.getElementById('modal-action-btn');
+
+      function openModal({ badge, badgeClass, title, bodyHTML, actionLabel, onAction }) {
+        modalBadge.textContent = badge;
+        modalBadge.className = 'inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2 ' + badgeClass;
+        modalTitle.textContent = title;
+        modalBody.innerHTML = bodyHTML;
+
+        if (actionLabel && typeof onAction === 'function') {
+          modalActionBtn.textContent = actionLabel;
+          modalActionBtn.classList.remove('hidden');
+          modalActionBtn.onclick = onAction;
+        } else {
+          modalActionBtn.classList.add('hidden');
+          modalActionBtn.onclick = null;
+        }
+
+        modal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+      }
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-secondary-btn').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeModal();
+          closeLevelsDropdown();
+          closePdfUploadModal();
+          closePdfViewer();
+        }
+      });
+
+      /* ---------------------------------------------------------
+         Header : ombre au scroll, dropdown Niveaux, menu mobile
+         --------------------------------------------------------- */
+      const header = document.getElementById('main-header');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 12) {
+          header.classList.add('shadow-md');
+        } else {
+          header.classList.remove('shadow-md');
+        }
+      });
+
+      const dropdownBtn = document.getElementById('levels-dropdown-btn');
+      const dropdownMenu = document.getElementById('levels-dropdown-menu');
+      const dropdownChevron = document.getElementById('levels-chevron');
+      const dropdownWrapper = document.getElementById('levels-dropdown-wrapper');
+
+      function closeLevelsDropdown() {
+        dropdownMenu.classList.add('hidden');
+        dropdownBtn.setAttribute('aria-expanded', 'false');
+        dropdownChevron.classList.remove('rotate-180');
+      }
+
+      dropdownBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = !dropdownMenu.classList.contains('hidden');
+        if (isOpen) {
+          closeLevelsDropdown();
+        } else {
+          dropdownMenu.classList.remove('hidden');
+          dropdownBtn.setAttribute('aria-expanded', 'true');
+          dropdownChevron.classList.add('rotate-180');
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!dropdownWrapper.contains(e.target)) {
+          closeLevelsDropdown();
+        }
+      });
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', function () {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ---------------------------------------------------------
+         Compteurs de statistiques animés
+         --------------------------------------------------------- */
+      function animateCounters() {
+        const counters = document.querySelectorAll('.stat-counter');
+        counters.forEach(function (el) {
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          const suffix = el.getAttribute('data-suffix') || '';
+          const duration = 900;
+          const startTime = performance.now();
+
+          function step(now) {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.round(eased * target) + suffix;
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            }
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         Rendu des cartes Niveaux (1ère → 4ème année)
+         --------------------------------------------------------- */
+      function renderLevels() {
+        const grid = document.getElementById('levels-grid');
+        grid.innerHTML = LEVELS.map(function (lvl) {
+          const isSelected = state.selectedLevel === lvl.id;
+          const borderClass = isSelected
+            ? lvl.accentBorder + ' ring-4 ' + lvl.ringClass + ' shadow-lg'
+            : 'border-slate-200/80 hover:border-slate-300 shadow-sm hover:shadow-md';
+
+          return `
+            <button type="button" data-level-card="${lvl.id}"
+              class="level-card group text-left bg-white rounded-2xl p-6 border-2 transition-all duration-200 hover:-translate-y-1 flex flex-col ${borderClass}">
+              <div class="flex items-center justify-between w-full mb-4">
+                <span class="w-12 h-12 rounded-xl ${lvl.accentBg} ${lvl.accentText} font-extrabold text-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+                  ${lvl.short}
+                </span>
+                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+                  ${lvl.chapters} chapitres
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-1">${lvl.title}</h3>
+              <p class="text-sm text-slate-500 mb-4">${lvl.tagline}</p>
+              <ul class="space-y-1.5 text-xs text-slate-600 mb-5 flex-1">
+                ${lvl.topics.map(function (t) {
+                  return `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0"></span><span>${t}</span></li>`;
+                }).join('')}
+              </ul>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold ${lvl.accentText}">
+                <span>${isSelected ? 'Niveau sélectionné' : 'Voir ce niveau'}</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.level-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            const id = parseInt(card.getAttribute('data-level-card'), 10);
+            selectLevel(id, true);
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function selectLevel(levelId, scrollToCourses) {
+        if (state.selectedLevel === levelId && scrollToCourses) {
+          state.selectedLevel = null;
+          showToast('Filtre de niveau réinitialisé.');
+        } else {
+          state.selectedLevel = levelId;
+          const lvl = LEVELS.find(function (l) { return l.id === levelId; });
+          if (lvl) showToast('Affichage orienté pour la ' + lvl.title + '.');
+        }
+        closeLevelsDropdown();
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        renderLevels();
+        renderCourses();
+
+        if (scrollToCourses) {
+          const target = document.getElementById('cours');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      document.querySelectorAll('.level-nav-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = parseInt(btn.getAttribute('data-level-select'), 10);
+          selectLevel(id, true);
+        });
+      });
+
+      /* ---------------------------------------------------------
+         Rendu des Cours populaires
+         --------------------------------------------------------- */
+      function renderCourses() {
+        const grid = document.getElementById('courses-grid');
+        const subtitle = document.getElementById('courses-subtitle');
+        const resetBtn = document.getElementById('reset-level-filter');
+        const resetLabel = document.getElementById('reset-level-label');
+
+        // Mise à jour style des boutons de matière
+        document.querySelectorAll('.subject-filter-btn').forEach(function (btn) {
+          const val = btn.getAttribute('data-filter-subject');
+          if (val === state.selectedSubject) {
+            btn.className = 'subject-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors bg-slate-900 text-white shadow-sm';
+          } else {
+            btn.className = 'subject-filter-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors bg-slate-100 text-slate-700 hover:bg-slate-200';
+          }
+        });
+
+        // Mise à jour badge niveau actif
+        if (state.selectedLevel) {
+          const lvl = LEVELS.find(function (l) { return l.id === state.selectedLevel; });
+          resetLabel.textContent = lvl ? lvl.title : 'Niveau';
+          resetBtn.classList.remove('hidden');
+          subtitle.textContent = 'Cours filtrés avec priorité pour la ' + (lvl ? lvl.title : '') + '.';
+        } else {
+          resetBtn.classList.add('hidden');
+          subtitle.textContent = 'Filtrez par matière pour accéder rapidement aux chapitres essentiels.';
+        }
+
+        let list = COURSES.filter(function (c) {
+          if (state.selectedSubject !== 'all' && c.subject !== state.selectedSubject) return false;
+          return true;
+        });
+
+        // Si un niveau est sélectionné, mettre en premier les cours de ce niveau
+        if (state.selectedLevel) {
+          list = list.slice().sort(function (a, b) {
+            const aMatch = a.level === state.selectedLevel ? 0 : 1;
+            const bMatch = b.level === state.selectedLevel ? 0 : 1;
+            return aMatch - bMatch;
+          });
+        }
+
+        grid.innerHTML = list.map(function (course) {
+          const isPhys = course.subject === 'Physique';
+          const tagClass = isPhys
+            ? 'bg-blue-50 text-blue-700 border border-blue-200/80'
+            : 'bg-emerald-50 text-emerald-700 border border-emerald-200/80';
+          const iconBg = isPhys ? 'bg-blue-600 text-white' : 'bg-emerald-600 text-white';
+          const isDone = state.completedCourses.has(course.id);
+          const matchLevel = state.selectedLevel && course.level === state.selectedLevel;
+
+          return `
+            <article class="bg-slate-50 rounded-2xl p-6 border ${matchLevel ? 'border-amber-400 ring-2 ring-amber-400/20' : 'border-slate-200/80'} hover:bg-white hover:shadow-lg transition-all flex flex-col">
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl ${iconBg} flex items-center justify-center shadow-sm shrink-0">
+                  <i data-lucide="${course.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${tagClass}">
+                  ${course.subject}
+                </span>
+              </div>
+
+              <h3 class="text-base font-bold text-slate-900 mb-2 leading-snug">${course.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4 flex-1">${course.summary}</p>
+
+              <div class="flex items-center justify-between text-[11px] font-medium text-slate-500 mb-4 pt-3 border-t border-slate-200/70">
+                <span class="inline-flex items-center gap-1"><i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>${course.level}ème année</span>
+                <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i>${course.duration}</span>
+              </div>
+
+              <button type="button" data-course-id="${course.id}"
+                class="open-course-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${isDone ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-white border border-slate-300 text-slate-800 hover:bg-slate-900 hover:text-white hover:border-slate-900'}">
+                <i data-lucide="${isDone ? 'check-circle-2' : 'book-open'}" class="w-4 h-4"></i>
+                <span>${isDone ? 'Chapitre lu' : 'Ouvrir le cours'}</span>
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.open-course-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-course-id');
+            openCourseModal(id);
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openCourseModal(courseId) {
+        const course = COURSES.find(function (c) { return c.id === courseId; });
+        if (!course) return;
+        const isPhys = course.subject === 'Physique';
+        const isDone = state.completedCourses.has(course.id);
+
+        const bodyHTML = `
+          <p class="text-slate-700">${course.summary}</p>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Formules essentielles</div>
+            <div class="flex flex-wrap gap-2">
+              ${course.formulas.map(function (f) {
+                return `<span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 font-mono text-xs font-bold text-slate-900 shadow-sm">${f}</span>`;
+              }).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Objectifs du chapitre</div>
+            <ul class="space-y-2">
+              ${course.objectives.map(function (obj) {
+                return `<li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"></i><span>${obj}</span></li>`;
+              }).join('')}
+            </ul>
+          </div>
+        `;
+
+        openModal({
+          badge: course.subject + ' · ' + course.level + 'ème année',
+          badgeClass: isPhys ? 'bg-blue-100 text-blue-700' : 'bg-emerald-100 text-emerald-700',
+          title: course.title,
+          bodyHTML: bodyHTML,
+          actionLabel: isDone ? 'Marquer comme non lu' : 'Marquer comme lu',
+          onAction: function () {
+            if (state.completedCourses.has(course.id)) {
+              state.completedCourses.delete(course.id);
+              showToast('Chapitre retiré de votre suivi.');
+            } else {
+              state.completedCourses.add(course.id);
+              showToast('Bravo ! Chapitre marqué comme lu.');
+            }
+            saveCompleted();
+            renderCourses();
+            closeModal();
+          }
+        });
+      }
+
+      document.querySelectorAll('.subject-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.selectedSubject = btn.getAttribute('data-filter-subject');
+          renderCourses();
+        });
+      });
+
+      document.getElementById('reset-level-filter').addEventListener('click', function () {
+        state.selectedLevel = null;
+        renderLevels();
+        renderCourses();
+      });
+
+      /* ---------------------------------------------------------
+         Aperçu des Séries & Devoirs
+         --------------------------------------------------------- */
+      document.querySelectorAll('.open-resource-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-resource');
+          const res = RESOURCES[key];
+          if (!res) return;
+
+          const bodyHTML = `
+            <p class="text-slate-700">${res.description}</p>
+            <div class="space-y-2.5 pt-1">
+              ${res.items.map(function (item) {
+                return `
+                  <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div>
+                      <div class="text-sm font-semibold text-slate-900">${item.name}</div>
+                      <div class="text-xs text-slate-500 mt-0.5">${item.meta}</div>
+                    </div>
+                    <i data-lucide="file-text" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+
+          openModal({
+            badge: res.badge,
+            badgeClass: res.badgeClass,
+            title: res.title,
+            bodyHTML: bodyHTML
+          });
+        });
+      });
+
+      /* ---------------------------------------------------------
+         Validation JS du Formulaire de Contact
+         --------------------------------------------------------- */
+      const contactForm = document.getElementById('contact-form');
+      const contactSuccess = document.getElementById('contact-success');
+      const contactSuccessText = document.getElementById('contact-success-text');
+      const contactResetBtn = document.getElementById('contact-reset-btn');
+
+      const fields = {
+        name: { input: document.getElementById('contact-name'), err: document.getElementById('err-name') },
+        email: { input: document.getElementById('contact-email'), err: document.getElementById('err-email') },
+        level: { input: document.getElementById('contact-level'), err: document.getElementById('err-level') },
+        message: { input: document.getElementById('contact-message'), err: document.getElementById('err-message') }
+      };
+
+      function setFieldError(key, msg) {
+        const f = fields[key];
+        if (msg) {
+          f.err.textContent = msg;
+          f.err.classList.remove('hidden');
+          f.input.classList.add('border-red-500', 'focus:ring-red-500');
+          f.input.classList.remove('border-slate-300', 'focus:ring-blue-500');
+        } else {
+          f.err.textContent = '';
+          f.err.classList.add('hidden');
+          f.input.classList.remove('border-red-500', 'focus:ring-red-500');
+          f.input.classList.add('border-slate-300', 'focus:ring-blue-500');
+        }
+      }
+
+      Object.keys(fields).forEach(function (key) {
+        fields[key].input.addEventListener('input', function () {
+          setFieldError(key, '');
+        });
+      });
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nameVal = fields.name.input.value.trim();
+        const emailVal = fields.email.input.value.trim();
+        const levelVal = fields.level.input.value.trim();
+        const msgVal = fields.message.input.value.trim();
+
+        let isValid = true;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (nameVal.length < 2) {
+          setFieldError('name', 'Veuillez saisir votre nom complet (au moins 2 caractères).');
+          isValid = false;
+        }
+        if (!emailRegex.test(emailVal)) {
+          setFieldError('email', 'Veuillez entrer une adresse email valide.');
+          isValid = false;
+        }
+        if (!levelVal) {
+          setFieldError('level', 'Veuillez sélectionner votre niveau.');
+          isValid = false;
+        }
+        if (msgVal.length < 10) {
+          setFieldError('message', 'Votre message doit contenir au moins 10 caractères.');
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        contactSuccessText.textContent = 'Merci ' + nameVal + ' (' + levelVal + '). Votre message a bien été enregistré et nous vous répondrons à ' + emailVal + '.';
+        contactForm.classList.add('hidden');
+        contactSuccess.classList.remove('hidden');
+        showToast('Message envoyé avec succès !');
+      });
+
+      contactResetBtn.addEventListener('click', function () {
+        contactForm.reset();
+        Object.keys(fields).forEach(function (key) { setFieldError(key, ''); });
+        contactSuccess.classList.add('hidden');
+        contactForm.classList.remove('hidden');
+      });
+
+      /* ---------------------------------------------------------
+         Boutons Réseaux Sociaux (Footer)
+         --------------------------------------------------------- */
+      document.querySelectorAll('.social-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const name = btn.getAttribute('data-social');
+          showToast('Lien ' + name + ' prêt à être configuré avec votre page officielle.');
+        });
+      });
+
+      /* ---------------------------------------------------------
+         Gestion des PDF (IndexedDB + secours mémoire)
+         --------------------------------------------------------- */
+      const PDF_DB_NAME = 'physichimie_pdf_db';
+      const PDF_STORE = 'pdfs';
+      const MAX_PDF_BYTES = 25 * 1024 * 1024; // 25 Mo
+      let pdfRecords = [];
+      let selectedPdfFile = null;
+      let activePdfFilter = 'all';
+      let currentViewerUrl = null;
+      let pdfDbInstance = null;
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes < 1024) return (bytes || 0) + ' o';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' Ko';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' Mo';
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function openPdfDb() {
+        return new Promise(function (resolve) {
+          if (!('indexedDB' in window)) return resolve(null);
+          if (pdfDbInstance) return resolve(pdfDbInstance);
+          try {
+            const req = indexedDB.open(PDF_DB_NAME, 1);
+            req.onupgradeneeded = function (e) {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(PDF_STORE)) {
+                db.createObjectStore(PDF_STORE, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = function (e) {
+              pdfDbInstance = e.target.result;
+              resolve(pdfDbInstance);
+            };
+            req.onerror = function () { resolve(null); };
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      function loadPdfs() {
+        openPdfDb().then(function (db) {
+          if (!db) {
+            renderPdfList();
+            return;
+          }
+          try {
+            const tx = db.transaction(PDF_STORE, 'readonly');
+            const req = tx.objectStore(PDF_STORE).getAll();
+            req.onsuccess = function () {
+              pdfRecords = (req.result || []).sort(function (a, b) {
+                return (b.createdAt || 0) - (a.createdAt || 0);
+              });
+              renderPdfList();
+            };
+            req.onerror = function () { renderPdfList(); };
+          } catch (err) {
+            renderPdfList();
+          }
+        });
+      }
+
+      function savePdfRecord(record) {
+        return openPdfDb().then(function (db) {
+          if (!db) return false;
+          return new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(PDF_STORE, 'readwrite');
+              tx.objectStore(PDF_STORE).put(record);
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (err) {
+              resolve(false);
+            }
+          });
+        });
+      }
+
+      function deletePdfRecord(id) {
+        return openPdfDb().then(function (db) {
+          if (!db) return false;
+          return new Promise(function (resolve) {
+            try {
+              const tx = db.transaction(PDF_STORE, 'readwrite');
+              tx.objectStore(PDF_STORE).delete(id);
+              tx.oncomplete = function () { resolve(true); };
+              tx.onerror = function () { resolve(false); };
+            } catch (err) {
+              resolve(false);
+            }
+          });
+        });
+      }
+
+      function renderPdfList() {
+        const listEl = document.getElementById('pdf-list');
+        const emptyEl = document.getElementById('pdf-empty-state');
+        const badgeEl = document.getElementById('pdf-count-badge');
+
+        const total = pdfRecords.length;
+        badgeEl.textContent = total + (total > 1 ? ' PDF' : ' PDF');
+
+        document.querySelectorAll('.pdf-filter-btn').forEach(function (btn) {
+          const val = btn.getAttribute('data-pdf-filter');
+          if (val === activePdfFilter) {
+            btn.className = 'pdf-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white transition-colors';
+          } else {
+            btn.className = 'pdf-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors';
+          }
+        });
+
+        const filtered = pdfRecords.filter(function (rec) {
+          return activePdfFilter === 'all' || rec.category === activePdfFilter;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          const emptyTitle = emptyEl.querySelector('p.font-semibold');
+          if (emptyTitle) {
+            emptyTitle.textContent = total === 0
+              ? 'Aucun PDF ajouté pour le moment'
+              : 'Aucun PDF dans cette catégorie';
+          }
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = filtered.map(function (rec) {
+          const subjClass = rec.subject === 'Chimie'
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : rec.subject === 'Physique'
+              ? 'bg-blue-50 text-blue-700 border-blue-200'
+              : 'bg-indigo-50 text-indigo-700 border-indigo-200';
+          return `
+            <article class="rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:shadow-md transition-all p-4 flex flex-col">
+              <div class="flex items-start gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 border border-red-100 flex items-center justify-center shrink-0">
+                  <i data-lucide="file-text" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h4 class="text-sm font-bold text-slate-900 truncate" title="${escapeHtml(rec.title)}">${escapeHtml(rec.title)}</h4>
+                  <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(rec.fileName)} · ${formatBytes(rec.size)}</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-4">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${subjClass}">${escapeHtml(rec.subject)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-700">${escapeHtml(rec.level)}ème année</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">${escapeHtml(rec.category)}</span>
+              </div>
+              <div class="mt-auto pt-3 border-t border-slate-200/70 flex items-center gap-2">
+                <button type="button" data-pdf-view="${escapeHtml(rec.id)}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold transition-colors">
+                  <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                  <span>Ouvrir</span>
+                </button>
+                <button type="button" data-pdf-download="${escapeHtml(rec.id)}" aria-label="Télécharger" title="Télécharger" class="p-2 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-blue-400 hover:text-blue-600 transition-colors">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" data-pdf-delete="${escapeHtml(rec.id)}" aria-label="Supprimer" title="Supprimer" class="p-2 rounded-lg bg-white border border-slate-200 text-slate-500 hover:border-red-300 hover:text-red-600 transition-colors">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-pdf-view]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openPdfViewer(btn.getAttribute('data-pdf-view'));
+          });
+        });
+        listEl.querySelectorAll('[data-pdf-download]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            downloadPdf(btn.getAttribute('data-pdf-download'));
+          });
+        });
+        listEl.querySelectorAll('[data-pdf-delete]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            removePdf(btn.getAttribute('data-pdf-delete'));
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      const pdfUploadModal = document.getElementById('pdf-upload-modal');
+      const pdfUploadForm = document.getElementById('pdf-upload-form');
+      const pdfDropzone = document.getElementById('pdf-dropzone');
+      const pdfFileInput = document.getElementById('pdf-file-input');
+      const pdfDropzoneText = document.getElementById('pdf-dropzone-text');
+      const pdfDropzoneSub = document.getElementById('pdf-dropzone-sub');
+      const pdfTitleInput = document.getElementById('pdf-title-input');
+      const pdfCategoryInput = document.getElementById('pdf-category-input');
+      const pdfSubjectInput = document.getElementById('pdf-subject-input');
+      const pdfLevelInput = document.getElementById('pdf-level-input');
+      const errPdfFile = document.getElementById('err-pdf-file');
+      const errPdfTitle = document.getElementById('err-pdf-title');
+
+      function openPdfUploadModal() {
+        selectedPdfFile = null;
+        pdfUploadForm.reset();
+        pdfDropzoneText.textContent = 'Glissez votre PDF ici ou cliquez pour parcourir';
+        pdfDropzoneSub.textContent = 'Format accepté : .pdf (max 25 Mo)';
+        errPdfFile.classList.add('hidden');
+        errPdfTitle.classList.add('hidden');
+        if (state.selectedLevel) {
+          pdfLevelInput.value = String(state.selectedLevel);
+        }
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        pdfUploadModal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closePdfUploadModal() {
+        if (pdfUploadModal) pdfUploadModal.classList.add('hidden');
+      }
+
+      function handlePickedPdf(file) {
+        errPdfFile.classList.add('hidden');
+        if (!file) return;
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        if (!isPdf) {
+          errPdfFile.textContent = 'Seuls les fichiers PDF (.pdf) sont acceptés.';
+          errPdfFile.classList.remove('hidden');
+          selectedPdfFile = null;
+          return;
+        }
+        if (file.size > MAX_PDF_BYTES) {
+          errPdfFile.textContent = 'Ce fichier dépasse la limite de 25 Mo.';
+          errPdfFile.classList.remove('hidden');
+          selectedPdfFile = null;
+          return;
+        }
+        selectedPdfFile = file;
+        pdfDropzoneText.textContent = file.name;
+        pdfDropzoneSub.textContent = formatBytes(file.size) + ' · Prêt à enregistrer';
+        if (!pdfTitleInput.value.trim()) {
+          pdfTitleInput.value = file.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+          errPdfTitle.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('header-upload-pdf-btn').addEventListener('click', openPdfUploadModal);
+      document.getElementById('mobile-upload-pdf-btn').addEventListener('click', openPdfUploadModal);
+      document.getElementById('open-pdf-upload-btn').addEventListener('click', openPdfUploadModal);
+      document.getElementById('empty-upload-pdf-btn').addEventListener('click', openPdfUploadModal);
+      document.getElementById('pdf-upload-close-btn').addEventListener('click', closePdfUploadModal);
+      document.getElementById('pdf-upload-cancel-btn').addEventListener('click', closePdfUploadModal);
+      pdfUploadModal.addEventListener('click', function (e) {
+        if (e.target === pdfUploadModal) closePdfUploadModal();
+      });
+
+      pdfDropzone.addEventListener('click', function () { pdfFileInput.click(); });
+      pdfDropzone.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pdfFileInput.click();
+        }
+      });
+      pdfFileInput.addEventListener('change', function () {
+        handlePickedPdf(pdfFileInput.files[0]);
+      });
+
+      ['dragenter', 'dragover'].forEach(function (evt) {
+        pdfDropzone.addEventListener(evt, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          pdfDropzone.classList.add('border-emerald-500', 'bg-emerald-50/70');
+        });
+      });
+      ['dragleave', 'drop'].forEach(function (evt) {
+        pdfDropzone.addEventListener(evt, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          pdfDropzone.classList.remove('border-emerald-500', 'bg-emerald-50/70');
+        });
+      });
+      pdfDropzone.addEventListener('drop', function (e) {
+        const dt = e.dataTransfer;
+        if (dt && dt.files && dt.files.length > 0) {
+          handlePickedPdf(dt.files[0]);
+        }
+      });
+
+      pdfTitleInput.addEventListener('input', function () {
+        errPdfTitle.classList.add('hidden');
+      });
+
+      pdfUploadForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        let valid = true;
+        if (!selectedPdfFile) {
+          errPdfFile.textContent = 'Veuillez sélectionner un fichier PDF.';
+          errPdfFile.classList.remove('hidden');
+          valid = false;
+        }
+        const title = pdfTitleInput.value.trim();
+        if (title.length < 2) {
+          errPdfTitle.textContent = 'Veuillez saisir un titre (au moins 2 caractères).';
+          errPdfTitle.classList.remove('hidden');
+          valid = false;
+        }
+        if (!valid) return;
+
+        const record = {
+          id: 'pdf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          title: title,
+          category: pdfCategoryInput.value,
+          subject: pdfSubjectInput.value,
+          level: pdfLevelInput.value,
+          fileName: selectedPdfFile.name,
+          size: selectedPdfFile.size,
+          blob: selectedPdfFile,
+          createdAt: Date.now()
+        };
+
+        pdfRecords.unshift(record);
+        savePdfRecord(record).then(function (persisted) {
+          closePdfUploadModal();
+          activePdfFilter = 'all';
+          renderPdfList();
+          const libSection = document.getElementById('pdf-library');
+          if (libSection) libSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          showToast(persisted
+            ? 'PDF « ' + title + ' » ajouté et sauvegardé localement.'
+            : 'PDF « ' + title + ' » ajouté pour cette session.');
+        });
+      });
+
+      document.querySelectorAll('.pdf-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activePdfFilter = btn.getAttribute('data-pdf-filter');
+          renderPdfList();
+        });
+      });
+
+      const pdfViewerModal = document.getElementById('pdf-viewer-modal');
+      const pdfViewerFrame = document.getElementById('pdf-viewer-frame');
+      const pdfViewerTitle = document.getElementById('pdf-viewer-title');
+      const pdfViewerMeta = document.getElementById('pdf-viewer-meta');
+      const pdfViewerDownload = document.getElementById('pdf-viewer-download');
+
+      function openPdfViewer(id) {
+        const rec = pdfRecords.find(function (r) { return r.id === id; });
+        if (!rec || !rec.blob) {
+          showToast('Impossible d’ouvrir ce fichier PDF.');
+          return;
+        }
+        if (currentViewerUrl) URL.revokeObjectURL(currentViewerUrl);
+        currentViewerUrl = URL.createObjectURL(rec.blob);
+        pdfViewerTitle.textContent = rec.title;
+        pdfViewerMeta.textContent = rec.subject + ' · ' + rec.level + 'ème année · ' + rec.category + ' · ' + formatBytes(rec.size);
+        pdfViewerFrame.src = currentViewerUrl;
+        pdfViewerDownload.href = currentViewerUrl;
+        pdfViewerDownload.download = rec.fileName || (rec.title + '.pdf');
+        pdfViewerModal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closePdfViewer() {
+        if (!pdfViewerModal || pdfViewerModal.classList.contains('hidden')) return;
+        pdfViewerModal.classList.add('hidden');
+        pdfViewerFrame.src = 'about:blank';
+        if (currentViewerUrl) {
+          URL.revokeObjectURL(currentViewerUrl);
+          currentViewerUrl = null;
+        }
+      }
+
+      document.getElementById('pdf-viewer-close-btn').addEventListener('click', closePdfViewer);
+      pdfViewerModal.addEventListener('click', function (e) {
+        if (e.target === pdfViewerModal) closePdfViewer();
+      });
+
+      function downloadPdf(id) {
+        const rec = pdfRecords.find(function (r) { return r.id === id; });
+        if (!rec || !rec.blob) return;
+        const url = URL.createObjectURL(rec.blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = rec.fileName || (rec.title + '.pdf');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function removePdf(id) {
+        const rec = pdfRecords.find(function (r) { return r.id === id; });
+        if (!rec) return;
+        pdfRecords = pdfRecords.filter(function (r) { return r.id !== id; });
+        deletePdfRecord(id).then(function () {
+          renderPdfList();
+          showToast('PDF « ' + rec.title + ' » supprimé.');
+        });
+      }
+
+      /* ---------------------------------------------------------
+         Initialisation
+         --------------------------------------------------------- */
+      renderLevels();
+      renderCourses();
+      loadPdfs();
+      animateCounters();
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
 </body>
 </html>
